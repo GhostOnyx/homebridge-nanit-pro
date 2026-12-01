@@ -140,6 +140,8 @@ class NanitStreamingDelegate {
             this.log.debug(`[${this.name}] Opus audio via timestamp relay (${audioClockKhz} kHz clock)`);
             const ffmpegArgs = [
                 '-re',
+                '-analyzeduration', '1000000',
+                '-probesize', '1000000',
                 ...tlsArgs,
                 '-timeout', '10000000',
                 '-i', streamUrl,
